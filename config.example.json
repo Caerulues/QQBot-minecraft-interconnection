@@ -1,0 +1,30 @@
+{
+  "server_id": "vanilla",
+  "server_name": "纯净生存",
+  "bot_ws_url": "ws://127.0.0.1:3030",
+  "token": "C4GjvQ62VL4gtdgT9hFG",
+
+  "server_dir": "/Absolute/Path/to/Minecraft/Server",
+  "screen_name": "minecraft",
+  "start_command": "java -Xms2G -Xmx4G -jar server.jar nogui",
+
+  "status_address": "127.0.0.1:25565",
+  "ping_target": "test6.ustc.edu.cn",
+
+  "log_path": "logs/latest.log",
+  "start_from_end": true,
+  "log_poll_seconds": 0.5,
+  "bot_ids": [],
+  "ignore_player_ids": [],
+  "translate_death_message": true,
+
+  "reconnect_seconds": 5,
+  "minecraft_message_prefix": "[QQ]",
+
+  "rcon": {
+    "host": "127.0.0.1",
+    "port": 25575,
+    "password": "change-me",
+    "timeout": 5
+  }
+}

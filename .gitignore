@@ -1,0 +1,25 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# macOS
+.DS_Store
+__MACOSX/
+
+# PyCharm
+.idea/
+
+# Local secrets
+.env
+config.json
+logs/
+.cache/
+*.log
+scripts/

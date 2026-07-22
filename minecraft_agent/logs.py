@@ -12,6 +12,7 @@ LOG_PREFIX = re.compile(r"^\[[^\]]+\]\s+\[[^\]]+\](?:\s+\[[^\]]+\])?:\s*(.*)$")
 CHAT = re.compile(r"^(?:\[Not Secure\]\s*)?<([^>]+)>\s(.*)$")
 JOIN = re.compile(r"^(.+) joined the game$")
 LEAVE = re.compile(r"^(.+) left the game$")
+ONLINE_PLAYERS: set[str] = set()
 
 
 def _load_assets() -> tuple[dict[str, str], dict[str, str]]:
@@ -85,12 +86,14 @@ def parse(
         name = joined.group(1)
         if _ignored(name, config):
             return None
+        ONLINE_PLAYERS.add(name)
         return "join", {"player": name}
 
     if left := LEAVE.match(message):
         name = left.group(1)
         if _ignored(name, config):
             return None
+        ONLINE_PLAYERS.discard(name)
         return "leave", {"player": name}
 
     death = _parse_death(
@@ -101,9 +104,10 @@ def parse(
     )
     if death:
         text, victim = death
-        if _ignored(victim, config):
-            return None
-        return "death", {"message": text, "raw": message, "player": victim}
+        if victim in ONLINE_PLAYERS:
+            if _ignored(victim, config):
+                return None
+            return "death", {"message": text, "raw": message, "player": victim}
 
     return None
 
